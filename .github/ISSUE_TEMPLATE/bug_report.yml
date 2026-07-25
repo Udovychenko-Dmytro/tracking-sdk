@@ -1,0 +1,90 @@
+name: Bug report
+description: Report a problem with the Dmytro Udovychenko Tracking SDK
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill in as much detail as you can —
+        it makes reproduction much faster.
+
+  - type: input
+    id: unity-version
+    attributes:
+      label: Unity version
+      description: The exact Unity editor version you're using (e.g. 2022.3.62f3).
+      placeholder: "2022.3.62f3"
+    validations:
+      required: true
+
+  - type: input
+    id: sdk-version
+    attributes:
+      label: SDK package version
+      description: >
+        The value of `TrackingSdk.VERSION`, or the `version` field in this package's
+        `package.json` (Package Manager will also show it next to the package name).
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Target platform
+      description: Which build target were you running when you hit this?
+      multiple: true
+      options:
+        - Editor
+        - Desktop (Windows/macOS/Linux)
+        - Android
+        - iOS
+        - WebGL
+        - Other (describe below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description and repro steps
+      description: What happened? What did you do to trigger it? Include a minimal code snippet if possible.
+      placeholder: |
+        1. Call Tracker.Init(...) with ...
+        2. Call Tracker.SendMapAsync(...) with ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: Expected vs actual behavior
+      description: What did you expect to happen, and what actually happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant TrackingConfig values
+      description: >
+        Paste the relevant fields of your `TrackingConfig` (or `TrackingSdkSettings` asset) —
+        e.g. TransportMode, BatchSize, OverflowPolicy, ServerEnvironment. Omit secrets like
+        ApiKey/EncryptionKey values.
+      render: csharp
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: >
+        Paste any relevant console output. For verbose SDK tracing, set
+        `TrackingConfig.MinLogLevel = TrackingLogLevel.Debug` before `Init` to get step-by-step
+        pipeline traces (enqueue/batch/deliver + serialized JSON on the wire).
+      render: text
+    validations:
+      required: false
